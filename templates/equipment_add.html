@@ -14,10 +14,9 @@
     </ul>
 
     <form action="{{ url_for('equipment.add') }}" method="post">
-        <label>id: <input type="number" name="id" required></label><br>
         <label>備品名: <input type="text" name="name" required></label><br>
-        <label>数量: <input type="number" step="1" name="quantity" required></label><br>
-        <label>利用可能数: <input type="number" step="1" name="available" required></label><br>
+        <label>数量: <input type="number" min="0" step="1" name="quantity" required></label><br>
+        <label>利用可能数: <input type="number" min="0" step="1" name="available" required></label><br>
         <button type="submit">追加</button>
     </form>
 </body>

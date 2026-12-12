@@ -16,14 +16,14 @@ def add():
     
     # POSTで送られてきたデータは登録
     if request.method == 'POST':
-        id = request.form['id']
         name = request.form['name']
         quantity = request.form['quantity']
         available = request.form['available']
-        Equipment.create(equipment_id = id,
+        Equipment.create(
                         equipment_name = name,
                         total_quantity = quantity,
-                        available_quantity = available)
+                        available_quantity = available
+                        )
         
         return redirect(url_for('equipment.list'))
     
@@ -32,7 +32,7 @@ def add():
 
 @equipment_bp.route('/edit/<int:equipment_id>', methods=['GET', 'POST'])
 def edit(equipment_id):
-    equipment = Equipment.get_or_none(equipment_id == equipment_id)
+    equipment = Equipment.get_or_none(Equipment.equipment_id == equipment_id)
     if not equipment:
         return redirect(url_for('equipment.list'))
 

@@ -17,16 +17,21 @@
         <thead>
             <tr>
                 <th>&nbsp;</th>
+                <th>ID</th>
                 <th>備品名</th>
-                <th>価格</th>
+                <th>数量</th>
+                <th>利用可能数</th>
             </tr>
         </thead>
         <tbody>
             {% for equipment in items %}
             <tr>
-                <td><a href="{{ url_for('equipment.edit', equipment_id=equipment.id) }}">編集</a></td>
-                <td>{{ equipment.name }}</td>
-                <td>{{ equipment.price }}</td>
+                <td><a href="{{ url_for('equipment.edit', equipment_id=equipment.equipment_id) }}">編集</a></td>
+                <td>{{ equipment.equipment_id }}</td>
+                <td>{{ 	equipment.equipment_name  }}</td>
+                <td>{{ equipment.total_quantity  }}</td>
+                <td>{{ equipment.available_quantity }}</td>
+                
             </tr>
             {% endfor %}
         </tbody>
