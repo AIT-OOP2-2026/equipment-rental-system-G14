@@ -1,11 +1,13 @@
-from peewee import Model, CharField, DecimalField
+
+from peewee import Model, CharField, IntegerField
 from .db import db
 
+
 class Equipment(Model):
-    equipment_id = DecimalField()
-    equipment_name = CharField()
-    total_quantity = DecimalField()
-    available_quantity = DecimalField()
+    equipment_id = IntegerField(primary_key=True)
+    equipment_name = CharField(unique=True)
+    total_quantity = IntegerField()
+    available_quantity = IntegerField()
 
     class Meta:
         database = db

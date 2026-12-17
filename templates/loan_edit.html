@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -7,26 +8,72 @@
 </head>
 <body>
     <h1>貸出編集</h1>
+
     <ul class="breadcrumb">
         <li><a href="{{ url_for('index') }}">HOME</a></li>
         <li><a href="{{ url_for('loan.list_loans') }}">貸出一覧</a></li>
     </ul>
-    {% if error %}<p>{{ error }}</p>{% endif %}
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+
     <form action="{{ url_for('loan.edit_loan', loan_id=loan.loan_id) }}" method="post">
-        <label>学生: <select name="student_id" required>
-            <option value="">選択してください</option>
-            {% for student in students %}
-            <option value="{{ student.student_id }}" {% if student.student_id == student_id %}selected{% endif %}>{{ student.student_id }} {{ student.name }}</option>
-            {% endfor %}
-        </select></label><br>
-        <label>備品: <select name="equipment_id" required>
-            <option value="">選択してください</option>
-            {% for equipment in equipments %}
-            <option value="{{ equipment.equipment_id }}" {% if equipment.equipment_id == equipment_id %}selected{% elif equipment.available_quantity <= 0 %}disabled{% endif %}>{{ equipment.equipment_name }}（残り{{ equipment.available_quantity }}）</option>
-            {% endfor %}
-        </select></label><br>
-        <label>貸出日: <input type="date" name="loan_date" value="{{ loan_date }}" required></label><br>
+
+        <label>
+            学生:
+            <select name="student_id" required>
+                <option value="">選択してください</option>
+                {% for student in students %}
+                <option value="{{ student.student_id }}"
+                    {% if student.student_id == student_id %}selected{% endif %}>
+                    {{ student.student_id }} {{ student.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </label>
+        <br>
+
+        <label>
+            備品:
+            <select name="equipment_id" required>
+                <option value="">選択してください</option>
+                {% for equipment in equipments %}
+                <option
+                    value="{{ equipment.equipment_id }}"
+                    {% if equipment.equipment_id == equipment_id %}selected{% endif %}
+                    {% if equipment.available_quantity <= 0 and equipment.equipment_id != loan.equipment_id %}disabled{% endif %}>
+                    {{ equipment.equipment_name }}
+                    （残り{{ equipment.available_quantity }}個）
+                </option>
+                {% endfor %}
+            </select>
+        </label>
+        <br>
+
+        <label>
+            貸出数量:
+            <input
+                type="number"
+                name="quantity"
+                min="1"
+                value="{{ quantity }}"
+                required>
+        </label>
+        <br>
+
+        <label>
+            貸出日:
+            <input
+                type="date"
+                name="loan_date"
+                value="{{ loan_date }}"
+                required>
+        </label>
+        <br>
+
         <button type="submit">保存</button>
+
     </form>
 </body>
 </html>

@@ -1,35 +1,40 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>データ一覧</title>
+    <title>備品一覧</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
 <body>
-    <h1>{{ title }}</h1>
+    <h1>備品一覧</h1>
+
     <ul class="breadcrumb">
         <li><a href="{{ url_for('index') }}">HOME</a></li>
-        <li><a href="{{ url_for('equipment.list') }}">備品一覧</a></li>
-
+        <li>備品一覧</li>
     </ul>
-    <a href="{{ url_for('equipment.add') }}">新規備品追加</a>
+
     <table>
         <thead>
             <tr>
-                <th>&nbsp;</th>
+                <th>備品ID</th>
                 <th>備品名</th>
-                <th>価格</th>
+                <th>総数</th>
+                <th>利用可能数</th>
             </tr>
         </thead>
+
         <tbody>
             {% for equipment in items %}
             <tr>
-                <td><a href="{{ url_for('equipment.edit', equipment_id=equipment.id) }}">編集</a></td>
-                <td>{{ equipment.name }}</td>
-                <td>{{ equipment.price }}</td>
+                <td>{{ equipment.equipment_id }}</td>
+                <td>{{ equipment.equipment_name }}</td>
+                <td>{{ equipment.total_quantity }}</td>
+                <td>{{ equipment.available_quantity }}</td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
+
 </body>
 </html>
