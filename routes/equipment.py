@@ -8,7 +8,7 @@ equipment_bp = Blueprint('equipment', __name__, url_prefix='/equipments')
 @equipment_bp.route('/')
 def list():
     equipments = Equipment.select()
-    return render_template('equipment_list.html', title='製品一覧', items=equipments)
+    return render_template('equipment_list.html', title='備品一覧', items=equipments)
 
 
 @equipment_bp.route('/add', methods=['GET', 'POST'])

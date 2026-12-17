@@ -13,7 +13,7 @@
         <li>備品編集</li>
     </ul>
 
-    <form action="{{ url_for('equipment.edit', equipment_id=equipment.id) }}" method="post">
+    <form action="{{ url_for('equipment.edit', equipment_id=equipment.equipment_id) }}" method="post">
         <label>備品名: <input type="text" name="name" value="{{ equipment.equipment_name }}" required></label><br>
         <label>数量: <input type="number" step="1" name="quantity" value="{{ equipment.total_quantity }}" required></label><br>
         <label>利用可能数: <input type="number" step="1" name="available" value="{{ equipment.available_quantity }}" required>
