@@ -1,0 +1,14 @@
+{# 学年別利用回数グラフ
+   使い方: ルートから grade_stats=get_grade_stats() を渡し、
+           {% include 'charts/grade_chart.html' %} で読み込む #}
+<section class="chart-section">
+    <h2>学年別利用回数</h2>
+    <p>貸出件数の合計: {{ grade_stats.total }}件</p>
+    <div style="max-width: 600px;">
+        <canvas id="grade-chart"></canvas>
+    </div>
+
+    {# 集計データをJSONとしてJavaScriptに渡す #}
+    <script type="application/json" id="grade-chart-data">{{ grade_stats | tojson }}</script>
+    <script src="{{ url_for('static', filename='js/charts/grade_chart.js') }}"></script>
+</section>
