@@ -1,0 +1,19 @@
+
+<section>
+    <h2>月別貸出件数</h2>
+
+    <canvas id="monthlyChart"></canvas>
+
+    <p id="monthlyChartEmpty" hidden>
+        貸出データがありません。
+    </p>
+
+    <script type="application/json" id="monthlyChartData">
+        {{ monthly_stats | tojson }}
+    </script>
+
+    <script
+        src="{{ url_for('static', filename='js/charts/monthly_chart.js') }}"
+        defer>
+    </script>
+</section>
