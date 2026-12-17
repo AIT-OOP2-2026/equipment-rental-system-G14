@@ -1,17 +1,49 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <title>備品貸出管理システム</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+
+    <!-- Chart.js本体は1回だけ読み込む -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
+
 <body>
     <h1>備品貸出管理システム</h1>
-    <ul>
-      <li><a href="{{ url_for('student.list_students') }}">学生情報</a></li>
 
-      <li><a href="{{ url_for('equipment.list') }}">備品情報</a></li>
-      <li><a href="{{ url_for('loan.list_loans') }}">貸出情報</a></li>
+    <!-- 各機能へのリンク -->
+    <ul>
+        <li><a href="{{ url_for('student.list_students') }}">学生情報</a></li>
+        <li><a href="{{ url_for('equipment.list') }}">備品情報</a></li>
+        <li><a href="{{ url_for('loan.list_loans') }}">貸出情報</a></li>
     </ul>
+
+    <hr>
+
+    <h2>統計情報</h2>
+
+    <!-- 備品の残り在庫数 -->
+    <section>
+        <h2>備品の残り在庫数</h2>
+        <canvas id="equipmentStockChart"></canvas>
+    </section>
+
+    <!-- 月別貸出件数 -->
+    {% include 'charts/monthly_chart.html' %}
+
+    <!-- 学年別利用回数 -->
+    {% include 'charts/grade_chart.html' %}
+
+    <!-- 備品在庫数グラフのデータ -->
+    <script>
+        window.equipmentStockData = {{ chart_data | tojson }};
+    </script>
+
+    <!-- 備品在庫数グラフ -->
+    <script src="{{ url_for('static', filename='js/charts/equipment_chart.js') }}"></script>
+
 </body>
 </html>
